@@ -333,6 +333,37 @@ h3 {
   border-radius: 6px;
 }
 
+.media-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.carousel-stage .media-comparison {
+  width: min(28rem, calc(100% - 3.5rem));
+  margin-block: 0.25rem 2.25rem;
+}
+
+.media-comparison-panel:first-of-type {
+  grid-column: 1 / -1;
+  width: 78%;
+  justify-self: center;
+}
+
+.media-comparison-panel span {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.75rem;
+  font-weight: 750;
+}
+
+.media-comparison-panel img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
 .carousel-open {
   position: absolute;
   left: 0.75rem;
@@ -476,6 +507,18 @@ h3 {
 .image-lightbox video {
   width: min(92vw, 78rem);
   background: #0f1512;
+}
+
+.image-lightbox .media-comparison {
+  width: min(72rem, calc(100vw - 9rem));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  color: var(--bg);
+}
+
+.image-lightbox .media-comparison-panel:first-of-type {
+  grid-column: auto;
+  width: 100%;
 }
 
 .image-lightbox figcaption {
@@ -699,6 +742,16 @@ h3 {
 
   .image-lightbox {
     padding-inline: 0.75rem;
+  }
+
+  .image-lightbox .media-comparison {
+    width: min(calc(100vw - 6rem), 85dvh);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .image-lightbox .media-comparison-panel:first-of-type {
+    grid-column: 1 / -1;
+    width: 78%;
   }
 
   .lightbox-nav.previous {

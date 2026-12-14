@@ -92,22 +92,37 @@ const content = {
         tags: ["Modular Hardware", "Robotic Manipulation", "Computer Vision", "Autonomous Navigation", "System Integration", "Team Work"],
       },
       {
+        title: "Deep Reinforcement Learning for Quadruped Locomotion | EPFL",
+        category: "Legged Robots course project",
+        date: "2026",
+        description:
+          "Trained PPO policies in MuJoCo to make a simulated Unitree Go2 track velocity commands on flat ground and climb stairs. The stair policy used terrain height scans and a curriculum to complete all nine difficulty levels.",
+        gallery: [
+          { src: "assets/projects/legged/stairs.gif", alt: "Simulated Unitree Go2 climbing stairs using a terrain-aware locomotion policy" },
+          { src: "assets/projects/legged/flat-terrain.gif", alt: "Simulated Unitree Go2 walking on flat ground using the baseline velocity-tracking policy" },
+        ],
+        tags: ["Quadruped Locomotion", "Deep Reinforcement Learning", "PPO", "MuJoCo", "Reward Design", "Curriculum Learning", "Domain Randomization"],
+      },
+      {
         title: "Vision-Guided Robotic Manipulation for the European Rover Challenge | EPFL Xplore",
         category: "MAKE project",
         date: "September 2026 – Present",
         description:
-          "Developing a vision-guided robotic manipulation system to detect and track target objects, control a rover-mounted arm, and execute reliable pick-and-place operations involving complex movements.",
+          "Developing an autonomous routine for a rover-mounted arm to detect a metal bar and an electromagnet, pick up the bar, and place it reliably on the magnet while avoiding collisions with the control panel.",
         gallery: [
           { src: "assets/projects/xplore-hds/polaris.jpg", alt: "Black-and-white photo of EPFL Xplore’s Polaris rover on rocky terrain" },
+          { type: "comparison", view: "front", label: "Front view" },
+          { type: "comparison", view: "angled", label: "Angled view" },
+          { type: "comparison", view: "wide", label: "Wide view" },
         ],
-        tags: ["Robotic Manipulation", "Computer Vision", "Object Tracking", "Robotic Arm", "Pick and Place", "Team Work"],
+        tags: ["Robotic Manipulation", "RGB-D Vision", "Segmentation", "Pick and Place", "Motion Planning", "Collision Avoidance"],
       },
       {
         title: "Material classification and segmentation in images | DISAL, EPFL",
         category: "Semester project",
         date: "September 2026 – Present",
         description:
-          "Developed a deep-learning pipeline to recognize materials and segment them in everyday scenes from RGB images. Trained a ConvNeXt-based model with sparse annotations and applied structured pruning to reduce model size while preserving segmentation quality, toward deployment on resource-constrained devices.",
+          "Developing a model to recognize and segment materials from a drone’s camera feed in real time. Quantization is being considered for onboard deployment.",
         gallery: [
           { src: "assets/projects/material-recognition/midterm-predictions.png", alt: "Commercial kitchen RGB photo beside its predicted material segmentation map" },
           { src: "assets/projects/material-recognition/report-pipeline.png", alt: "Report diagram showing how a ConvNeXt encoder and FPN decoder turn an RGB image into a material map" },
@@ -216,11 +231,11 @@ const content = {
     skillsList: [
       {
         title: "Robotics and control",
-        items: ["Mobile robotics", "Aerial robotics", "Autonomous navigation", "Path planning", "Motor control"],
+        items: ["Mobile robotics", "Aerial robotics", "Quadruped locomotion", "Autonomous navigation", "Path planning", "Motor control"],
       },
       {
         title: "Computer vision and AI",
-        items: ["Computer vision", "Image analysis", "Pattern recognition", "CNNs", "Segmentation", "Deep learning"],
+        items: ["Computer vision", "Image analysis", "Pattern recognition", "CNNs", "Segmentation", "Deep learning", "Reinforcement learning (PPO)"],
       },
       {
         title: "Electronics and design",
@@ -228,7 +243,7 @@ const content = {
       },
       {
         title: "Programming and tools",
-        items: ["Python", "C/C++", "OpenCV", "NumPy", "Pandas", "Git", "Webots", "KiCad"],
+        items: ["Python", "C/C++", "OpenCV", "NumPy", "Pandas", "Git", "Webots", "MuJoCo", "KiCad"],
       },
     ],
     academics: [
@@ -460,6 +475,25 @@ function normalizeMedia(item) {
 }
 
 function mediaMarkup(media, title, index) {
+  if (media.type === "comparison") {
+    const base = `assets/projects/xplore-hds/metal-bar/${media.view}-view`;
+    return `
+      <div class="media-comparison" role="group" aria-label="${media.label} of the metal bar">
+        <div class="media-comparison-panel">
+          <span>Segmentation mask</span>
+          <img src="${base}-mask-overlay.png" alt="Cyan mask highlighting the detected metal bar" width="512" height="288" loading="lazy" />
+        </div>
+        <div class="media-comparison-panel">
+          <span>RGB camera</span>
+          <img src="${base}-rgb.png" alt="Original camera image of the metal bar and control panel" width="512" height="288" loading="lazy" />
+        </div>
+        <div class="media-comparison-panel">
+          <span>Depth overlay</span>
+          <img src="${base}-depth-overlay.png" alt="Color-coded camera depth on the control panel, with a scale in meters" width="512" height="288" loading="lazy" />
+        </div>
+      </div>`;
+  }
+
   if (media.type === "video") {
     return `<video src="${media.src}" ${media.poster ? `poster="${media.poster}"` : ""} controls muted preload="metadata" playsinline aria-label="${media.alt || `${title} video ${index + 1}`}"></video>`;
   }
